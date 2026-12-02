@@ -29,10 +29,17 @@
   background: linear-gradient(90deg, var(--tone-from), var(--tone-to));
 }
 
-.tone-card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--tone) 45%, var(--line));
-  box-shadow: 0 20px 34px -22px color-mix(in srgb, var(--tone) 80%, transparent);
+@media (hover: hover) {
+  .tone-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--tone) 45%, var(--line));
+    box-shadow: 0 20px 34px -22px color-mix(in srgb, var(--tone) 80%, transparent);
+  }
+
+  .tone-card:hover .tone-card__icon,
+  .tone-card:hover .app-icon {
+    transform: rotate(-6deg) scale(1.08);
+  }
 }
 
 .tone-card:active {

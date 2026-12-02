@@ -75,6 +75,8 @@
   transition: transform 0.2s;
 }
 
-.project-card:hover .project-card__more svg {
-  transform: translateX(4px);
+@media (hover: hover) {
+  .project-card:hover .project-card__more svg {
+    transform: translateX(4px);
+  }
 }
