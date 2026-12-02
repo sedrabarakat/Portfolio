@@ -4,6 +4,7 @@ export default {
   initials: "El",
   logo: "assets/images/apps/elaan/logo.png",
   category: "Reward-Based Advertising",
+  year:"2025-2026",
   gradient: ["#2563eb", "#1e40af"],
   short: "A reward-based advertising platform where users earn through interactive campaigns while advertisers manage budgets, videos, and surveys.",
   summary: "A reward-based advertising and campaign management platform connecting advertisers with users through interactive campaigns. Advertisers create video and survey campaigns, set budgets, and define target engagement volumes; users earn rewards by watching videos and completing surveys; and an admin app handles moderation, withdrawals, and analytics.",

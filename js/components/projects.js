@@ -14,7 +14,7 @@ export function renderProjects(container, apps, onSelect) {
 /**
  *   ┌──────────────────────────────┐
  *   │ [logo]  App name             │
- *   │         Category             │
+ *   │         Category      date   │
  *   │ Short description...         │
  *   │ (chip) (chip) (chip) (+5)    │
  *   │ ──────────────────────────── │
@@ -37,7 +37,21 @@ function projectCard(app, onSelect) {
         "div",
         { class: "project-card__heading" },
         el("h3", { class: "project-card__title", text: app.name }),
-        el("p", { class: "project-card__category", text: app.category })
+        el("div", { class: "project-card__meta" },
+
+        el("p", {
+        class: "project-card__category",
+        text: app.category
+        }),
+
+       ...(app.year? [
+           el("span", {
+           class: "project-card__year chip",
+           text: app.year
+             })
+                     ]
+  : [])
+)
       )
     ),
     el("p", { class: "project-card__summary", text: app.short || app.summary }),

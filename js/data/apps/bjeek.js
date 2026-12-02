@@ -4,6 +4,7 @@ export default {
   initials: "Bj",
   logo: "assets/images/apps/bjeek/logo.png",
   category: "Ride-Hailing & Delivery",
+  year:"2026",
   gradient: ["#269344", "#185f2c"],
   short: "A ride-hailing and delivery platform featuring real-time driver tracking, scheduled trips, digital wallets, and integrated payment solutions.",
   summary: "A mobility and delivery app that lets users book rides, track drivers in real time, schedule trips, and request food and package deliveries, with an integrated digital wallet, saved payment cards, multiple payment options, and AI-powered customer support.",

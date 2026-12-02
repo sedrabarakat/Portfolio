@@ -3,6 +3,7 @@ export default {
   name: "Bjeek Driver",
   initials: "Bd",
   logo: "assets/images/apps/bjeek-driver/logo.png",
+  year:"2026",
   category: "Drive & Delivery Management",
   gradient: ["#269344", "#134922"],
   short: "A driver management application for handling ride requests, deliveries, live location sharing, trip management, and earnings.",

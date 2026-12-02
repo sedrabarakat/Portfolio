@@ -4,6 +4,7 @@ export default {
   initials: "Gr",
   logo: "assets/images/apps/green-road/logo.png",
   category: "Electric Vehicle Charging",
+  year:"2026",
   gradient: ["#22c55e", "#15803d"],
   short: "An EV services platform helping users discover charging stations, explore services, and manage installation requests.",
   summary: "A mobile platform helping electric vehicle owners locate nearby charging stations and access EV-related services, with an interactive map showing station details and navigation directions, a catalog of products and services, WhatsApp contact options, and charging station installation request tracking.",

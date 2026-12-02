@@ -1,6 +1,7 @@
 export default {
   slug: "click-cash",
   name: "Click Cash",
+  year:"2025-2026",
   initials: "Cc",
   logo: "assets/images/apps/click-cash/logo.jpg",
   category: "Banking & Financial Management",

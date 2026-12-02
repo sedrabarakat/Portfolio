@@ -49,3 +49,23 @@
   font-size: 13px;
   font-weight: 500;
 }
+
+.timeline__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+
+.timeline__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 20px;
+  background: rgba(96, 165, 250, 0.08);
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}

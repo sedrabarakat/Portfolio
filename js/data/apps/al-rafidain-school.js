@@ -4,6 +4,7 @@ export default {
   initials: "Rs",
   logo: "assets/images/apps/al-rafidain-school/logo.jpg",
   category: "School Management & E-Learning Platform",
+  year:'2024-2025',
   gradient: ["#8b5cf6", "#6d28d9"],
   short: "An integrated school management and e-learning platform connecting students and teachers through online courses, assignments, academic tracking, and communication.",
   summary: "An integrated school management and e-learning platform connecting students and teachers through academic management and digital learning: online courses, video lessons, assignments and assessment, grades, attendance, exam schedules, class timetables, and tuition fee management.",

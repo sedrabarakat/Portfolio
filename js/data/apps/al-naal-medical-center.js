@@ -4,6 +4,7 @@ export default {
   initials: "An",
   logo: "assets/images/apps/al-naal-medical-center/logo.png",
   category: "Medical Center Management & Healthcare",
+  year:'2023-2024',
   gradient: ["#2826ad", "#181462"],
   short: "A medical center platform supporting patient records, doctor workflows, visit history, video consultations, and patient-doctor interaction.",
   summary: "A medical center management and telemedicine platform that streamlines clinic operations and patient-doctor communication, with patient and doctor accounts, comprehensive medical records, visit history, real-time video consultations, and a community where patients share health posts and receive feedback from doctors.",

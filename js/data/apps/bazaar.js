@@ -4,6 +4,7 @@ export default {
   initials: "Bz",
   logo: "assets/images/apps/bazaar/logo.jpg",
   category: "Car Marketplace",
+  year:'2024-2025',
   gradient: ["#13b9fd", "#0553b1"],
   short: "An online car marketplace connecting buyers and sellers through vehicle listings, detailed specifications, and direct communication.",
   summary: "An online car marketplace connecting sellers with potential buyers. Sellers publish vehicle listings with detailed specifications, descriptions, and photos, while buyers browse available cars, explore listing details, and contact sellers directly.",

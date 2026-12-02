@@ -25,10 +25,11 @@
 .project-card__head {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .project-card__heading {
+  flex: 1;
   min-width: 0;
 }
 
@@ -80,3 +81,40 @@
     transform: translateX(4px);
   }
 }
+
+.project-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+.project-card__category {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.project-card__year {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .project-card__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .project-card__category {
+    flex: unset;
+  }
+
+  .project-card__year {
+    align-self: flex-start;
+  }
+}
+
+
