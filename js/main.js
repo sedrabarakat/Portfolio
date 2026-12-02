@@ -33,3 +33,24 @@ const appDialog = createAppDialog($("#app-dialog"), lightbox);
 renderProjects($("#projects-grid"), apps, appDialog.open);
 
 startNetworkBackground($("#network-canvas"));
+
+const menuToggle = $("#menu-toggle");
+const siteNav = $("#site-nav");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = siteNav.classList.toggle("is-open");
+
+  menuToggle.setAttribute("aria-expanded", isOpen);
+  menuToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation" : "Open navigation"
+  );
+});
+
+siteNav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    siteNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  });
+});

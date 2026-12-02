@@ -42,3 +42,10 @@
   padding-left: 18px;
   color: var(--muted);
 }
+
+.timeline__meta {
+  margin: -3px 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}

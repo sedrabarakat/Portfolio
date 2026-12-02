@@ -13,22 +13,40 @@
 <body>
 
   <!-- Top bar -->
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="#top">
-        <span class="brand__avatar" id="avatar"></span>
-        Eng. Sedra Barakat
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="#about">About me</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education</a>
-        <a class="site-nav__cta" href="#contact">Get in touch</a>
-      </nav>
-    </div>
-  </header>
+  
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="#top">
+      <span class="brand__avatar" id="avatar"></span>
+      Eng. Sedra Barakat
+    </a>
+
+    <!-- Mobile hamburger button -->
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      type="button"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#about">About me</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a class="site-nav__cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
 
   <!-- Intro -->
   <div class="hero" id="top">

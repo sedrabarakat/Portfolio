@@ -2,6 +2,9 @@ export const experience = [
   {
     period: "2024 – Present",
     title: "Mid Flutter Developer, B-Wire Company",
+    location: "Damascus, Syria",
+    employmentType: "Full-time",
+    workplaceType: "On-site",
     highlights: [
       "Delivered 6+ production Flutter applications end to end, from architecture design through App Store and Google Play release.",
       "Own the release pipeline and manage the Apple Developer and Google Play Console accounts for all published apps.",

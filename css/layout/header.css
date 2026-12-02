@@ -78,15 +78,59 @@
   font-weight: 600;
 }
 
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 23px;
+  height: 2px;
+  margin: 5px 0;
+  border-radius: 2px;
+  background: white;
+  transition: 0.2s;
+}
+
 @media (max-width: 900px) {
-  /* On small screens the links scroll sideways instead of wrapping. */
-  .site-nav {
-    gap: 16px;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .site-header__inner {
+    position: relative;
   }
 
-  .site-nav::-webkit-scrollbar {
+  .menu-toggle {
+    display: block;
+  }
+
+  .site-nav {
     display: none;
+    position: absolute;
+    top: calc(var(--header-height) - 2px);
+    right: 16px;
+    left: 16px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+    background: #0b1425;
+    box-shadow: 0 12px 30px rgba(0,0,0,.3);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 13px;
+  }
+
+  .site-nav .site-nav__cta {
+    text-align: center;
+    margin-top: 6px;
   }
 }
