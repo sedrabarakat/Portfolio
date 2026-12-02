@@ -1,0 +1,92 @@
+/* Sticky top bar: photo + name on the left, page links on the right. */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 11, 24, 0.85);
+  backdrop-filter: blur(12px);
+  color: #eef4fb;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--page-width);
+  height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  color: #fff;
+  font: 700 17px var(--font-display);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand__avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  font: 800 14px var(--font-display);
+}
+
+.brand__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.site-nav a {
+  color: #cdd9e8;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav a:hover {
+  color: #fff;
+}
+
+.site-nav .site-nav__cta {
+  padding: 9px 18px;
+  border-radius: 99px;
+  background: #0a84d6;
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  /* On small screens the links scroll sideways instead of wrapping. */
+  .site-nav {
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
+  }
+}

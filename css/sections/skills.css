@@ -1,0 +1,72 @@
+/*
+ * Skills section. The shared card look is in components/tone-card.css and the colours in components/tones.css;
+ * this file only holds the layout inside a skill card and its press animation.
+ */
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 24px 24px;
+}
+
+.skill-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.skill-card__heading {
+  min-width: 0;
+}
+
+.skill-card__title {
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.skill-card__count {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+/* ---------- Press animation (JS adds .is-popping on click) ---------- */
+
+/* A tinted shine sweeps across the card. */
+.skill-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, color-mix(in srgb, var(--tone) 24%, transparent) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.skill-card.is-popping {
+  animation: skill-pop 0.5s ease;
+}
+
+.skill-card.is-popping::after {
+  animation: skill-sweep 0.7s ease;
+}
+
+.skill-card.is-popping .chip {
+  animation: chip-jump 0.5s ease backwards;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@keyframes skill-pop {
+  40% { transform: scale(1.04) rotate(-0.8deg); }
+  70% { transform: scale(0.985); }
+}
+
+@keyframes skill-sweep {
+  to { transform: translateX(120%); }
+}
+
+@keyframes chip-jump {
+  40% { transform: translateY(-9px); }
+}

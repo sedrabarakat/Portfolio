@@ -1,0 +1,112 @@
+/*
+ * Languages section. Shared card look: components/tone-card.css, colours: components/tones.css.
+ * Pressing a card fills it with its tone gradient; it stays filled until another card is pressed.
+ */
+
+.languages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.language-card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 26px 24px 24px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.language-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.language-card__name {
+  font-size: 18px;
+}
+
+.language-card__level {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Five small bars; the first N are lit (N = "rating" in js/data/languages.js). */
+.language-card__meter {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.language-card__bar {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+  transition: background 0.3s;
+}
+
+.language-card__bar.is-on {
+  background: linear-gradient(90deg, var(--tone-from), var(--tone-to));
+}
+
+
+/* ---------- Selected: the card fills with its tone ---------- */
+
+/* The fill sits under the content and fades in. */
+.language-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--tone-from), var(--tone-to));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.language-card__head,
+.language-card__meter {
+  position: relative;
+  z-index: 1;
+}
+
+.language-card.is-selected {
+  border-color: transparent;
+  box-shadow: 0 22px 38px -20px color-mix(in srgb, var(--tone) 90%, transparent);
+  transform: translateY(-4px);
+}
+
+.language-card.is-selected:active {
+  transform: translateY(-4px) scale(0.98);
+}
+
+.language-card.is-selected::before {
+  opacity: 0;
+}
+
+.language-card.is-selected::after {
+  opacity: 1;
+}
+
+.language-card.is-selected .language-card__name,
+.language-card.is-selected .language-card__level {
+  color: #fff;
+}
+
+.language-card.is-selected .language-card__level {
+  opacity: 0.85;
+}
+
+.language-card.is-selected .tone-card__icon {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: none;
+}
+
+.language-card.is-selected .language-card__bar {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.language-card.is-selected .language-card__bar.is-on {
+  background: #fff;
+}

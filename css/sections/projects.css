@@ -1,0 +1,80 @@
+/*
+ * Projects section. Shared card look: components/tone-card.css. The popup is in dialog/app-dialog.css.
+ * Each project sets --from and --to (its own brand gradient); they become the card's tone here.
+ */
+
+.project-card {
+  --tone-from: var(--from);
+  --tone-to: var(--to);
+  --tone: var(--from);
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 24px 22px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+/* The app icon is smaller on a card than in the popup. */
+.project-card .app-icon {
+  --size: 52px;
+}
+
+.project-card__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.project-card__heading {
+  min-width: 0;
+}
+
+.project-card__title {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.project-card__category {
+  margin: 3px 0 0;
+  color: color-mix(in srgb, var(--tone) 55%, var(--ink));
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project-card__summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+/* "View details" with an arrow that slides on hover, pinned to the bottom of the card. */
+.project-card__more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: color-mix(in srgb, var(--tone) 55%, var(--ink));
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.project-card__more svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+
+.project-card:hover .project-card__more svg {
+  transform: translateX(4px);
+}

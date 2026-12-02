@@ -1,0 +1,19 @@
+/* Section spacing and headings. */
+
+.section {
+  padding-top: 72px;
+}
+
+.section__header {
+  margin-bottom: 36px;
+}
+
+.section__title {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.section__subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+}

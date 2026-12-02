@@ -1,0 +1,44 @@
+/* Timeline, used by both Experience and Education. */
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 28px;
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+
+.timeline__item {
+  position: relative;
+  padding-bottom: 30px;
+}
+
+/* The dot on the line. */
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: -36px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--bg);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline__period {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.timeline__title {
+  margin: 4px 0 8px;
+  font-size: 19px;
+}
+
+.timeline__list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}

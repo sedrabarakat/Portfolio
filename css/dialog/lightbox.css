@@ -1,0 +1,19 @@
+/* Full-size screenshot viewer. */
+
+.lightbox {
+  width: auto;
+  max-width: 94vw;
+  max-height: 94vh;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.lightbox img {
+  display: block;
+  max-width: 92vw;
+  max-height: 92vh;
+  border-radius: 20px;
+}

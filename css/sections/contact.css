@@ -1,0 +1,24 @@
+/* Contact block at the bottom of the page. */
+
+.contact {
+  margin-top: 20px;
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--panel);
+}
+
+.contact__title {
+  font-size: 30px;
+}
+
+.contact__text {
+  color: var(--muted);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}

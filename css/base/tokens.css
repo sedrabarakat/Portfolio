@@ -1,0 +1,52 @@
+/*
+ * Design tokens: colours, fonts and sizes used across the site.
+ * The dark theme follows the visitor's system setting. It can also be forced
+ * with <html data-theme="dark"> or <html data-theme="light">.
+ */
+:root {
+  /* Surfaces and text */
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --ink: #0b1a2e;
+  --muted: #566377;
+  --line: #dde3ec;
+
+  /* Accent */
+  --accent: #0a84d6;
+  --accent-soft: #e1f1fc;
+
+  /* Brand gradients */
+  --gradient-brand: linear-gradient(135deg, #13b9fd, #0553b1);
+  --gradient-text: linear-gradient(90deg, #13b9fd, #4ad6c6, #5b8def);
+
+  /* Typography */
+  --font-body: Figtree, system-ui, sans-serif;
+  --font-display: Sora, Figtree, sans-serif;
+
+  /* Layout */
+  --page-width: 1200px;
+  --header-height: 64px;
+  --radius-card: 22px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1220;
+    --panel: #111c2f;
+    --ink: #e9eff8;
+    --muted: #9aa9bf;
+    --line: #223148;
+    --accent: #4cb8ff;
+    --accent-soft: #16304a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a1220;
+  --panel: #111c2f;
+  --ink: #e9eff8;
+  --muted: #9aa9bf;
+  --line: #223148;
+  --accent: #4cb8ff;
+  --accent-soft: #16304a;
+}

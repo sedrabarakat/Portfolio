@@ -1,0 +1,28 @@
+/*
+ * Colour tones for cards (skills, languages).
+ *
+ * A card picks a tone with data-tone="sky" (set from js/data/skills.js and js/data/languages.js).
+ * A tone is three colours:
+ *   --tone-from / --tone-to   gradient on the icon tile, the line along the top and selected cards
+ *   --tone                    the main hue: chip text and border, corner tint, hover glow
+ *
+ * To recolour a tone, edit its line. To add a new one, copy a line, rename it, and use the name in the data files.
+ * Project cards do not use these: each app brings its own two colours (gradient in js/data/apps/*.js).
+ */
+
+/* Used when a card has no (or an unknown) tone. */
+:root {
+  --tone-from: #13b9fd;
+  --tone-to: #0553b1;
+  --tone: #0a84d6;
+}
+
+[data-tone="sky"]     { --tone-from: #38bdf8; --tone-to: #0369a1; --tone: #0ea5e9; }
+[data-tone="violet"]  { --tone-from: #a78bfa; --tone-to: #6d28d9; --tone: #8b5cf6; }
+[data-tone="indigo"]  { --tone-from: #818cf8; --tone-to: #4338ca; --tone: #6366f1; }
+[data-tone="cyan"]    { --tone-from: #22d3ee; --tone-to: #0e7490; --tone: #06b6d4; }
+[data-tone="emerald"] { --tone-from: #34d399; --tone-to: #047857; --tone: #10b981; }
+[data-tone="amber"]   { --tone-from: #fbbf24; --tone-to: #b45309; --tone: #f59e0b; }
+[data-tone="rose"]    { --tone-from: #fb7185; --tone-to: #be123c; --tone: #f43f5e; }
+[data-tone="teal"]    { --tone-from: #2dd4bf; --tone-to: #0f766e; --tone: #14b8a6; }
+[data-tone="fuchsia"] { --tone-from: #e879f9; --tone-to: #a21caf; --tone: #d946ef; }

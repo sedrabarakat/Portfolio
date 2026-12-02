@@ -1,0 +1,13 @@
+/* The centred page column that holds every section. */
+
+.container {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+
+@media (max-width: 900px) {
+  .container {
+    padding: 0 20px 40px;
+  }
+}

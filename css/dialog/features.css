@@ -1,0 +1,166 @@
+/* Feature rows inside the popup: screenshots next to a short description. */
+
+.features {
+  display: grid;
+  gap: 14px;
+}
+
+.feature-groups {
+  display: grid;
+  gap: 28px;
+}
+
+.feature-group__title {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.feature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--bg);
+}
+
+/* Every second row puts the screenshots on the right. */
+.feature:nth-child(even) {
+  grid-template-columns: 1fr auto;
+}
+
+.feature:nth-child(even) .feature__shots {
+  order: 2;
+}
+
+.feature__shots {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.feature__title {
+  margin: 0 0 4px;
+  font: 600 16px var(--font-display);
+}
+
+.feature__text {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+.screenshot {
+  flex: none;
+  width: 150px;
+  overflow: hidden;
+  border: 5px solid var(--ink);
+  border-radius: 24px;
+  background: var(--bg);
+}
+
+.screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+/* Shown when a feature has no screenshot yet. */
+.screenshot--empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 19;
+  padding: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Rows with two or three screenshots use slightly narrower phones. */
+.feature--multi .screenshot {
+  width: 128px;
+}
+
+@media (max-width: 640px) {
+  .feature,
+  .feature:nth-child(even) {
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+  }
+
+  .feature:nth-child(even) .feature__shots {
+    order: 0;
+  }
+
+  .screenshot {
+    width: 110px;
+  }
+
+  /* Several screenshots go on their own line above the text. */
+  .feature--multi,
+  .feature--multi:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+
+  .feature--multi .screenshot {
+    flex: 1 1 0;
+    width: auto;
+    max-width: 130px;
+  }
+}
+
+/* Rows with four or more screens: text on top, phones in a grid with a caption under each. */
+.feature--grid,
+.feature--grid:nth-child(even) {
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 16px;
+}
+
+.feature--grid .feature__body {
+  order: 1;
+}
+
+.feature--grid .feature__shots,
+.feature--grid:nth-child(even) .feature__shots {
+  order: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  gap: 14px;
+}
+
+.shot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+}
+
+.shot .screenshot {
+  width: 100%;
+  max-width: 150px;
+}
+
+.shot figcaption {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .feature--grid .feature__shots,
+  .feature--grid:nth-child(even) .feature__shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
