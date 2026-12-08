@@ -84,3 +84,62 @@
     transition: none;
   }
 }
+
+
+
+/* =========================
+   Hero entrance animations
+========================= */
+
+.hero .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 800ms ease,
+    transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.hero .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero should appear immediately on page load */
+.hero .reveal {
+  animation: none;
+}
+
+/* =========================
+   Contact animations
+========================= */
+
+.contact .reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+  transition:
+    opacity 750ms ease,
+    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.contact .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Contact section reveal */
+.contact.reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+
+  transition:
+    opacity 900ms ease,
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+

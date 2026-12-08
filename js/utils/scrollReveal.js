@@ -1,3 +1,4 @@
+
 export function initScrollReveal() {
   const elements = document.querySelectorAll(".reveal");
 
