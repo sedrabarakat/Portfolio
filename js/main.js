@@ -18,6 +18,7 @@ import { renderProjects } from "./components/projects.js";
 import { createLightbox } from "./components/lightbox.js";
 import { createAppDialog } from "./components/appDialog.js";
 import { startNetworkBackground } from "./components/networkBackground.js";
+import { initScrollReveal } from "./utils/scrollReveal.js";
 
 bindProfileLinks(profile);
 renderAvatar(profile);
@@ -54,3 +55,9 @@ siteNav.querySelectorAll("a").forEach((link) => {
     menuToggle.setAttribute("aria-label", "Open navigation");
   });
 });
+
+renderProjects($("#projects-grid"), apps, appDialog.open);
+
+initScrollReveal();
+
+startNetworkBackground($("#network-canvas"));

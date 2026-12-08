@@ -3,7 +3,9 @@ import { chips } from "./chips.js";
 import { icon } from "./icons.js";
 
 export function renderSkills(container, skills) {
-  container.replaceChildren(...skills.map(skillCard));
+  container.replaceChildren(
+    ...skills.map((skill, index) => skillCard(skill, index))
+  );
 }
 
 /**
@@ -15,10 +17,12 @@ export function renderSkills(container, skills) {
  *   │ (chip) (chip) (chip) ...     │
  *   └──────────────────────────────┘
  */
-function skillCard({ title, icon: iconName, tone, items }) {
+function skillCard({ title, icon: iconName, tone, items }, index) {
   const card = el(
     "article",
-    { class: "tone-card skill-card", "data-tone": tone, tabindex: "0" },
+    { class: "tone-card skill-card reveal", "data-tone": tone, tabindex: "0" , style: {
+      "--reveal-delay": `${index * 100}ms`,
+    },},
     el(
       "header",
       { class: "skill-card__head" },

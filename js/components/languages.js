@@ -5,7 +5,11 @@ const MAX_RATING = 5;
 
 /** Language cards. Pressing one fills it with colour; pressing it again, or another card, moves or clears the fill. */
 export function renderLanguages(container, languages) {
-  container.replaceChildren(...languages.map((language) => languageCard(language, container)));
+  container.replaceChildren(
+    ...languages.map((language, index) =>
+      languageCard(language, container, index)
+    )
+  );
 }
 
 /**
@@ -15,10 +19,19 @@ export function renderLanguages(container, languages) {
  *   │ ▬▬▬▬ ▬▬▬▬ ▬▬▬▬ ▬▬▬▬ ▬▬▬▬     │
  *   └──────────────────────────────┘
  */
-function languageCard({ name, level, tone, rating }, container) {
+function languageCard({ name, level, tone, rating }, container,index) {
   const card = el(
     "div",
-    { class: "tone-card language-card", "data-tone": tone, tabindex: "0", role: "button", "aria-pressed": "false" },
+    {
+       class: "tone-card language-card reveal",
+  "data-tone": tone,
+  tabindex: "0",
+  role: "button",
+  "aria-pressed": "false",
+  style: {
+    "--reveal-delay": `${index * 120}ms`,
+  },
+    },
     el(
       "div",
       { class: "language-card__head" },

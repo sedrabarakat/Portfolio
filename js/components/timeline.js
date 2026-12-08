@@ -1,35 +1,44 @@
 import { el } from "../utils/dom.js";
 
 
+
 export function renderTimeline(container, items) {
   container.replaceChildren(
     ...items.map(
-      ({
-        period,
-        title,
-        highlights,
-        location,
-        employmentType,
-        workplaceType
-      }) => {
+      (
+        {
+          period,
+          title,
+          highlights,
+          location,
+          employmentType,
+          workplaceType,
+        },
+        index
+      ) => {
         const metaItems = [
           location,
           employmentType,
-          workplaceType
+          workplaceType,
         ].filter(Boolean);
 
         return el(
           "li",
-          { class: "timeline__item" },
+          {
+            class: "timeline__item reveal",
+            style: {
+              "--reveal-delay": `${index * 150}ms`,
+            },
+          },
 
           el("time", {
             class: "timeline__period",
-            text: period
+            text: period,
           }),
 
           el("h3", {
             class: "timeline__title",
-            text: title
+            text: title,
           }),
 
           ...(metaItems.length
@@ -40,10 +49,10 @@ export function renderTimeline(container, items) {
                   ...metaItems.map((item) =>
                     el("span", {
                       class: "timeline__tag",
-                      text: item
+                      text: item,
                     })
                   )
-                )
+                ),
               ]
             : []),
 
@@ -59,4 +68,5 @@ export function renderTimeline(container, items) {
     )
   );
 }
+
 

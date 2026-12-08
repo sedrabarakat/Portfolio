@@ -8,7 +8,9 @@ import { appIcon } from "./appIcon.js";
 const VISIBLE_TAGS = 3;
 
 export function renderProjects(container, apps, onSelect) {
-  container.replaceChildren(...apps.map((app) => projectCard(app, onSelect)));
+  container.replaceChildren(
+    ...apps.map((app, index) => projectCard(app, onSelect, index))
+  );
 }
 
 /**
@@ -21,14 +23,22 @@ export function renderProjects(container, apps, onSelect) {
  *   │ View details              →  │
  *   └──────────────────────────────┘
  */
-function projectCard(app, onSelect) {
+function projectCard(app, onSelect,index) {
   const hiddenCount = app.stack.length - VISIBLE_TAGS;
   const tags = app.stack.slice(0, VISIBLE_TAGS);
   if (hiddenCount > 0) tags.push(`+${hiddenCount}`);
 
   return el(
     "button",
-    { class: "tone-card project-card", type: "button", style: gradientVars(app), onclick: () => onSelect(app) },
+    {
+    class: "tone-card project-card reveal",
+    type: "button",
+    style: {
+    ...gradientVars(app),
+    "--reveal-delay": `${index * 130}ms`,
+    },
+    onclick: () => onSelect(app),
+},
     el(
       "header",
       { class: "project-card__head" },
